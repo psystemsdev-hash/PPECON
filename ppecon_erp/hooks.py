@@ -25,12 +25,12 @@ app_license = "mit"
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/ppecon_erp/css/ppecon_erp.css"
-# app_include_js = "/assets/ppecon_erp/js/ppecon_erp.js"
+app_include_css = "/assets/ppecon_erp/css/style.css"
+# app_include_js = "/assets/ppecon_erp/js/portal_theme.js"
 
 # include js, css files in header of web template
-# web_include_css = "/assets/ppecon_erp/css/ppecon_erp.css"
-# web_include_js = "/assets/ppecon_erp/js/ppecon_erp.js"
+web_include_css = "/assets/ppecon_erp/css/login.css"
+# web_include_js = "/assets/ppecon_erp/js/portal_theme.js"
 
 # include custom scss in every website theme (without file extension ".scss")
 # website_theme_scss = "ppecon_erp/public/scss/website"
@@ -43,6 +43,8 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
+
+
 # doctype_js = {"doctype" : "public/js/doctype.js"}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -136,6 +138,11 @@ app_license = "mit"
 # Document Events
 # ---------------
 # Hook on document methods and events
+doc_events = {
+    "Sales Order": {
+        "on_update": "ppecon_erp.sales_order.sales_order.test_message"
+    }
+}
 
 # doc_events = {
 # 	"*": {
@@ -147,6 +154,14 @@ app_license = "mit"
 
 # Scheduled Tasks
 # ---------------
+
+
+scheduler_events = {
+    "daily": [
+        "ppecon_erp.employee.employee.send_anniversary_emails"
+    ]
+}
+
 
 # scheduler_events = {
 # 	"all": [
